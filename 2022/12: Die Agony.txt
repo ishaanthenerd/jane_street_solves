@@ -1,0 +1,12 @@
+MOVES: 
+U R R D L U U U U U R D L L D R R D R D D R R U U L L U U R R U 
+
+FINAL DICE: 
+U | 7
+F | -9
+R | -3
+B | 5
+L | 9
+D | 9
+
+ANSWER: 1935
