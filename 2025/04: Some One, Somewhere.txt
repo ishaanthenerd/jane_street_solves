@@ -1,0 +1,26 @@
+Observation 1: Both children to a parent behave the exact same way. This gives the idea that a recursive solution is ideal.
+Observation 2: The problem asks for a sum of 1; a natural first step is to ask for a sum of 0 (all nodes containing 0s).
+
+Let A = probability that there exists a path from the root that has all zeroes.
+Let B = probability that there exists a path from the root that has at most one 1. 
+
+Condition on the root. If it's a 1, there's no valid path. Otherwise, there is one provided that one of the two children to the root has one, too.
+
+A = p * (1 - (1 - A)^2)
+A = p * A * (2 - A)
+1/p = 2 - A
+A = 2 - 1/p
+
+This is between 0 and 1 when p is between 1/2 and 1. This intuitively makes sense; if p < 1/2, the graph is too sparse in zeroes to sustain a path with zeroes all the way down.
+
+Condition on the root again. If it's a 1, there must be a valid path containing all zeroes from one of the children nodes. Otherwise, it suffices that one of the children contains a valid path with sum at most 1.
+
+B = p * (1 - (1 - B)^2) + (1 - p) * (1 - (1 - A)^2)
+B = p * (1 - (1 - B)^2) + (1 - p) * A/p
+1/2 = (3/4) * p + ((1 - p) / p) * ((2p - 1) / p)
+0 = (3/4) * p - (1/2) - (p - 1)(2p - 1) / p^2
+0 = 3p^3 - 2p^2 - 4(p - 1)(2p - 1)
+0 = 3p^3 - 2p^2 - 8p^2 + 12p - 4
+0 = 3p^3 - 10p^2 + 12p - 4
+
+The real root of this function (to ten decimal places) is p = 0.5306035754.
