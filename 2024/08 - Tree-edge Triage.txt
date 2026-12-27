@@ -1,0 +1,28 @@
+Let x = probability of Aaron winning when he starts. 
+Let y = probability of Beren winning when he starts. 
+
+Use conditional probability. If Aaron starts, then he wins either when (1) both edges from the root are A and he can win on at least one subtree or (2) exactly one edge from the root is A and Aaron wins on that subtree.
+
+x = p^2 (1 - y^2) + 2p (1 - p) (1 - y)
+
+If Beren starts, then he wins only when the following is false: (1) both edges from the root are A and (2) both subtrees are winnable by Aaron.
+
+y = 1 - p^2 x^2
+
+Graphing these two functions shows that they intersect at 0, 1, or 2 points within the box (0, 1) x (0, 1). We want their intersection at one point, so their derivatives must be equal.
+
+Eqn 1:
+1 = p^2 (-2y) dy/dx + 2p (1 - p) (-1) dy/dx
+1 = dy/dx [-2 p^2 y - 2p (1 - p)]
+1 = dy/dx [-2 p^2 y - 2p + 2 p^2]
+dy/dx = 1 / [-2 p^2 y - 2p + 2 p^2]
+
+Eqn 2:
+dy/dx = - 2 p^2 x
+
+Setting them equal:
+[-2 p^2 x] [-2 p^2 y - 2p + 2 p^2] = 1
+
+Plugging into a solver yields x = 8/9, y is the smallest root of 729y^3 - 2187y^2 + 2187x - 473 = 0, and p is the smallest root of 32p^3 - 27 = 0. That means p is the cube root of 27/32, or about 0.944.
+
+Desmos link: https://www.desmos.com/calculator/pkzbkeuv1m
