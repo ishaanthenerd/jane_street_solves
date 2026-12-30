@@ -24,3 +24,5 @@ B = p * (1 - (1 - B)^2) + (1 - p) * A/p
 0 = 3p^3 - 10p^2 + 12p - 4
 
 The real root of this function (to ten decimal places) is p = 0.5306035754.
+
+Desmos link: https://www.desmos.com/calculator/qaumothweg
