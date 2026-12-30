@@ -1,0 +1,42 @@
+Solve for when the product is 72 first. List all ways to multiply three numbers under 18 to make it, then get their sums. Look for two equal sums (there should be exactly two!), and one of them needs a sole largest while the other has two.
+
+factors         | sum
+--------------------------
+1 x 4 x 18      | 23
+1 x 6 x 12      | 19
+1 x 8 x 9       | 18
+2 x 2 x 18      | 22
+2 x 3 x 12      | 17
+2 x 4 x 9       | 15
+2 x 6 x 6       | 14 <-- X
+3 x 3 x 8       | 14 <-- O
+3 x 4 x 6       | 13
+
+Take ANS = A x A x B with A > B (this is the "wrong" version). The "right" version should have A go down by a factor of F and B go up by a factor of F^2. The loss of both A terms accounts for the gain in the B term.
+
+2A (1 - 1/F) = B (F^2 - 1)
+2A (F - 1) / F = B (F^2 - 1)
+A = B [F (F + 1) / 2]
+
+Since F | A, either F is odd, B is even, or both. In addition, A <= 18 and B F^2 <= 18 because that information is given at the start. Enumerate all potential answers.
+
+F = 2 | F (F + 1) / 2 =  3 | B = 2, 4   --> A = 6, 12 respectively  --> A^2 B = 72, 576 respectively
+F = 3 | F (F + 1) / 2 =  6 | B = 1, 2   --> A = 6, 12 respectively  --> A^2 B = 36, 288 respectively
+F = 4 | F (F + 1) / 2 = 10 | No B works
+
+36 < 72, so that's ruled out. Check 288. 
+
+factors         | sum
+--------------------------
+1 x 16 x 18     | 35
+2 x  8 x 18     | 28
+2 x  9 x 16     | 27
+2 x 12 x 12     | 26 <-- X
+3 x  6 x 16     | 25
+3 x  8 x 12     | 23
+4 x  4 x 18     | 26 <-- O
+4 x  6 x 12     | 22
+4 x  8 x  9     | 21
+6 x  6 x  8     | 20
+
+Since it works, it's the answer!
