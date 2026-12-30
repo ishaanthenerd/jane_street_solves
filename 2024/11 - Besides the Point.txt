@@ -1,0 +1,32 @@
+Without loss of generality, pick the blue point to be closest to the bottom side. Any point on the bottom side that is equidistant from the blue and red points lies on the line through their perpendicular bisector. 
+
+Let blue = (a, b) and red = (c, d). Set m = (d - b) / (c - a).
+
+Perpendicular bisector: 
+(y - (b + d) / 2) = (-1 / m) (x - (a + c) / 2)
+
+Setting y = 0:
+- (b + d) / 2 * (-m) = (x - (a + c) / 2)
+x = (a + c) / 2 + m * (b + d) / 2 = (1 / 2) (a + c + m * (b + d))
+
+We want this to be between 0 and 1; this gives a corresponding red region for any blue point. The solution is to then integrate the red area when the blue point ranges over the blue region. (Equivalently, integrate over the left half of the blue region.)
+
+r1(x1, x2) = sqrt(x1 ^ 2 + x2 ^ 2)
+r2(x1, x2) = sqrt((1 - x1) ^ 2 + x2 ^ 2)
+theta1 = atan(x2 / x1)
+theta2 = atan(x2 / (1 - x1))
+
+RemovedArea1
+= theta1 / 2pi * [pi r1 ^ 2] - x1 x2 / 2
+= theta1 / 2 * r1 ^ 2 - x1 x2 / 2
+
+RemovedArea2
+= theta2 / 2pi * [pi r2 ^ 2] - (1 - x1) x2 / 2
+= theta2 / 2 * r2 ^ 2 - (1 - x1) x2 / 2
+
+Area(x1, x2)
+= pi r1 ^ 2 / 4 + pi r2 ^ 2 / 4 - 2(RA1 + RA2)
+
+Solving the resulting integral over the blue region (take 8 times the lower-left octant for convenience) yields an answer of 0.4914075788.
+
+Desmos link: https://www.desmos.com/calculator/e5zney6gtm
